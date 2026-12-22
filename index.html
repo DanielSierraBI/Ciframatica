@@ -13,8 +13,8 @@
 <meta property="og:site_name" content="Ciframática">
 <meta property="og:title" content="Tus reportes, listos antes de que llegues a la oficina">
 <meta property="og:description" content="Automatización de reportes y dashboards en Power BI para empresas en Ecuador.">
-<meta property="og:url" content="https://danielsierrabi.github.io/portafolio-datos/ciframatica/">
-<meta property="og:image" content="https://danielsierrabi.github.io/portafolio-datos/ciframatica/img/og.png">
+<meta property="og:url" content="https://ciframatica.netlify.app/">
+<meta property="og:image" content="https://ciframatica.netlify.app/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -112,6 +112,7 @@ h1{font-size:clamp(2.5rem,5.4vw,4.25rem);line-height:1}
 .ej img{width:100%;border-radius:8px;border:1px solid var(--linea)}
 .ej h3{font-size:1.2rem;margin:14px 0 4px;text-decoration:underline;text-decoration-color:var(--estero);text-underline-offset:5px;text-decoration-thickness:2px}
 .ej .grande h3{font-size:1.6rem}
+@media(min-width:901px){.ej a:not(.grande):not(.par a) img{aspect-ratio:2/1;height:auto;object-fit:cover;object-position:top}}
 .ej a:hover h3{color:var(--estero-txt)}
 .ej p{color:var(--gris);font-size:1rem}
 .otros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin-top:40px}
@@ -254,7 +255,7 @@ footer a{color:var(--sobre)}
   <div class="w">
     <div>
       <h1>Tus reportes, listos antes de que llegues a la oficina.</h1>
-      <p class="lead">Unimos tus Excel y sistemas, automatizamos el armado del reporte y te lo entregamos en Power BI, actualizado cada mañana.</p>
+      <p class="lead">Unimos tus archivos de Excel y tus sistemas, automatizamos el armado del reporte y te lo entregamos en Power BI, actualizado cada mañana.</p>
       <div class="acc">
         <a class="btn" href="#diagnostico">Hacer el autodiagnóstico gratis</a>
         <a class="enlace" href="#ejemplos">Ver dashboards funcionando</a>
@@ -282,11 +283,11 @@ footer a{color:var(--sobre)}
           <div class="nota">Son las 10:15 y falta el dato de la Línea 3. Nadie sabe si se cumplió la meta.</div>
         </div>
         <div class="panel" id="panel">
-          <div class="top"><div>Cumplimiento de meta, ayer<b>88%</b></div><small>Actualizado<br>hoy a las 07:00</small></div>
+          <div class="top"><div>Cumplimiento de meta, ayer<b>88 %</b></div><small>Actualizado<br>hoy a las 07:00</small></div>
           <ul class="lin">
-            <li><span>Línea 1</span><span class="riel"><i style="width:96%"></i></span><span>1.152 (96%)</span></li>
-            <li><span>Línea 2</span><span class="riel"><i style="width:91%"></i></span><span>910 (91%)</span></li>
-            <li class="bajo"><span>Línea 3</span><span class="riel"><i style="width:74%"></i></span><span>666 (74%)</span></li>
+            <li><span>Línea 1</span><span class="riel"><i style="width:96%"></i></span><span>1.152 (96 %)</span></li>
+            <li><span>Línea 2</span><span class="riel"><i style="width:91%"></i></span><span>910 (91 %)</span></li>
+            <li class="bajo"><span>Línea 3</span><span class="riel"><i style="width:74%"></i></span><span>666 (74 %)</span></li>
           </ul>
           <div class="aviso"><b>Aviso enviado a las 07:00.</b> La Línea 3 quedó bajo meta. El jefe de planta ya lo sabe.</div>
         </div>
@@ -326,7 +327,7 @@ footer a{color:var(--sobre)}
       <a href="https://danielsierrabi.github.io/portafolio-datos/dashboards/riesgo.html" target="_blank" rel="noopener">
         <img src="img/riesgo.webp" width="1200" height="750" alt="Dashboard de riesgo de crédito con morosidad y saldo de cartera" loading="lazy">
         <h3>Riesgo de crédito y fraude</h3>
-        <p>Para bancos, cooperativas y negocios que venden a crédito: quién se atrasa, a quién aprobar y qué transacción revisar.</p>
+        <p>Para bancos, cooperativas y negocios que venden a crédito: quién se atrasa, a quién aprobarle un crédito y qué transacción revisar.</p>
       </a>
     </div>
     <ul class="otros">
@@ -350,7 +351,7 @@ footer a{color:var(--sobre)}
         <div><b>Reportes automáticos</b><p>El reporte se arma y se envía solo, sin copiar y pegar.</p></div>
         <div><b>Mejora de procesos</b><p>Ubicamos los cuellos de botella y decidimos contigo qué automatizar primero.</p></div></li>
       <li><h3>Decidir a tiempo</h3>
-        <div><b>Dashboards en Power BI</b><p>Indicadores de producción, ventas y finanzas, con avisos por correo o WhatsApp cuando algo sale de meta.</p></div>
+        <div><b>Dashboards en Power BI</b><p>Indicadores de producción, ventas y finanzas, con avisos por correo o WhatsApp cuando algo se sale de la meta.</p></div>
         <div><b>Análisis y pronósticos</b><p>Buscamos la causa de los desvíos y anticipamos demanda, consumo o fallas con tu propio historial.</p></div></li>
     </ul>
   </div>
@@ -369,7 +370,7 @@ footer a{color:var(--sobre)}
         <output id="dinero" for="per hor cos">$3.492</output>
         <p>al año que podrías recuperar. Son <b id="horas">582 horas</b>, unas <b id="dias">73 jornadas</b> de trabajo.</p>
         <button class="btn" type="button" id="usar">Enviar este cálculo</button>
-        <small>Estimación orientativa: supone automatizar el 70% del armado durante 52 semanas. Se confirma en el diagnóstico.</small>
+        <small>Estimación orientativa: supone automatizar el 70 % del armado durante 52 semanas. Se confirma en el diagnóstico.</small>
       </div>
     </div>
   </div>
@@ -391,8 +392,8 @@ footer a{color:var(--sobre)}
     <h2>Cómo trabajamos</h2>
     <p class="sub">Sabes qué recibes y qué pagas antes de cada paso.</p>
     <ol class="pasos">
-      <li><h3>Conversación inicial</h3><p>Nos cuentas cómo arman hoy sus reportes. Si no podemos ayudarte, te lo decimos ahí mismo.</p><p class="costo"><b>Gratis</b>, 20 minutos</p></li>
-      <li><h3>Diagnóstico 360</h3><p>Recibes el mapa de tus procesos, los cuellos de botella y un plan por fases con prioridades.</p><p class="costo"><b>Pagado</b>. Se descuenta completo si contratas la implementación en 7 días</p></li>
+      <li><h3>Conversación inicial</h3><p>Nos cuentas cómo arma hoy tu equipo los reportes. Si no podemos ayudarte, te lo decimos ahí mismo.</p><p class="costo"><b>Gratis</b>, 20 minutos</p></li>
+      <li><h3>Diagnóstico 360</h3><p>Recibes el mapa de tus procesos, los cuellos de botella y un plan por fases con prioridades.</p><p class="costo"><b>Pagado</b>. Se descuenta completo si contratas la implementación dentro de los 7 días siguientes</p></li>
       <li><h3>Implementación</h3><p>Avanzamos en tres fases, y cada una te deja algo funcionando:</p><ul class="fases"><li><b>Datos en orden,</b> en una sola fuente</li><li><b>Reportes automáticos,</b> con avisos</li><li><b>Dashboard ejecutivo</b> en Power BI</li></ul><p class="costo"><b>Se cotiza por fases</b>, según el plan del diagnóstico</p></li>
     </ol>
   </div>
@@ -402,12 +403,12 @@ footer a{color:var(--sobre)}
   <div class="w quien">
     <h2>Trabajas directo con quien construye tu solución</h2>
     <div>
-      <p class="sub" style="margin-top:0">Soy Daniel Sierra, analista de datos en Guayaquil y Licenciado en Gestión de la Información Gerencial. Trabajo con SQL Server, Power BI y Python en el sector industrial.</p>
+      <p class="sub" style="margin-top:0">Soy Daniel Sierra, analista de datos en Guayaquil y licenciado en Gestión de la Información Gerencial. Trabajo con SQL Server, Power BI y Python en el sector industrial.</p>
       <p class="sub">Primero reviso la calidad de los datos, después automatizo lo repetitivo y al final muestro los indicadores que sirven para decidir.</p>
       <ul class="gana">
         <li><b>Una sola cifra</b>Todas las áreas hablan de los mismos números.</li>
         <li><b>Tus herramientas</b>Seguimos con tu Excel, tu ERP y tus bases, sin cambiarte de software.</li>
-        <li><b>Horas de vuelta</b>Tu equipo deja lo repetitivo y se dedica a mejorar.</li>
+        <li><b>Tiempo recuperado</b>Tu equipo deja lo repetitivo y se dedica a mejorar.</li>
         <li><b>Listo para crecer</b>Puedes sumar más datos y más áreas después.</li>
       </ul>
       <p class="sub"><a class="osc-a" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">Ver mi perfil en LinkedIn</a></p>
@@ -419,9 +420,9 @@ footer a{color:var(--sobre)}
   <div class="w quien">
     <h2>Preguntas frecuentes</h2>
     <div>
-      <details open><summary>¿Cuánto cuesta?</summary><p>La conversación inicial es gratis. El Diagnóstico 360 se cotiza según el tamaño de la empresa y la cantidad de procesos, y se descuenta completo si contratas la implementación en 7 días.</p></details>
+      <details open><summary>¿Cuánto cuesta?</summary><p>La conversación inicial es gratis. El Diagnóstico 360 se cotiza según el tamaño de la empresa y la cantidad de procesos, y se descuenta completo si contratas la implementación dentro de los 7 días siguientes.</p></details>
       <details><summary>¿Tengo que cambiar de sistema?</summary><p>No. Trabajamos sobre lo que ya usas: Excel, tu ERP o tus bases de datos.</p></details>
-      <details><summary>Todo lo tenemos en Excel. ¿Sirve igual?</summary><p>Sí, es el punto de partida más común. Empezamos por unificar columnas y nombres, y recién después automatizamos.</p></details>
+      <details><summary>Todo lo tenemos en Excel. ¿Sirve igual?</summary><p>Sí, es el punto de partida más común. Empezamos por unificar columnas y nombres, y después automatizamos.</p></details>
       <details><summary>¿Necesito licencias de Power BI?</summary><p>Para compartir dashboards dentro de la empresa, por lo general cada usuario necesita una licencia de Power BI. En el diagnóstico revisamos cuántas hacen falta en tu caso.</p></details>
       <details><summary>¿Qué pasa con la información de mi empresa?</summary><p>Antes de empezar acordamos contigo qué datos se usan, quién accede y dónde se guardan.</p></details>
     </div>
@@ -432,7 +433,7 @@ footer a{color:var(--sobre)}
   <div class="w cont">
     <div>
       <h2>Cuéntanos qué reporte te quita más tiempo</h2>
-      <p class="sub">Respondemos en menos de 24 horas hábiles.</p>
+      <p class="sub">Respondemos en menos de 24 horas, en días hábiles.</p>
       <div class="dir">
         <a data-wa href="https://wa.me/593961765439" target="_blank" rel="noopener">WhatsApp +593 96 176 5439</a>
         <a href="mailto:disierra23@gmail.com">disierra23@gmail.com</a>
@@ -527,7 +528,7 @@ const PASO = [
   'Unifica columnas y nombres de tus archivos antes de automatizar la consolidación.',
   'Conecta Power BI directo a tu sistema y elimina la exportación manual.',
   'Revisa qué indicadores se usan de verdad para decidir y automatiza los avisos.'];
-const HORAS = ['Hasta 3 horas por semana', 'De 3 a 7 horas por semana', 'De 7 a 14 horas por semana', 'Más de 12 horas por semana'];
+const HORAS = ['Hasta 3 horas por semana', 'De 4 a 7 horas por semana', 'De 8 a 14 horas por semana', 'Más de 14 horas por semana'];
 const DOLOR = [
   'Automatizar la carga y el armado es lo que más recorta el tiempo de entrega.',
   'Validar los datos en la fuente evita corregir el mismo error cada semana.',
@@ -552,7 +553,7 @@ function quiz(foco) {
     caja.innerHTML = `<div>Tu nivel</div><h3 id="qt" tabindex="-1" style="font-size:2rem;margin:4px 0 20px">${NIVEL[n]}</h3>
       <ol class="nivel">${NIVEL.map((t, i) => `<li class="${i <= n ? 'si' : ''} ${i === n ? 'aqui' : ''}">${t}</li>`).join('')}</ol>
       <dl><div><dt>Por dónde empezar</dt><dd>${PASO[n]}</dd></div>
-      <div><dt>Lo que podrías recuperar</dt><dd>${HORAS[resp[3]]}, si se automatiza entre el 60% y el 70% del armado.</dd></div>
+      <div><dt>Lo que podrías recuperar</dt><dd>${HORAS[resp[3]]}, si se automatiza el 70 % del armado.</dd></div>
       <div><dt>Sobre lo que más te molesta</dt><dd>${DOLOR[resp[4]]}</dd></div></dl>
       <div class="acc"><a class="btn" target="_blank" rel="noopener" href="${wa(texto)}">${BOTON[resp[5]]}</a><button type="button" class="enlace" style="margin:0" id="repetir">Repetir</button></div>`;
     $('repetir').onclick = () => { paso = 0; resp = []; quiz(true); };
