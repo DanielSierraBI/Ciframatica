@@ -108,6 +108,7 @@ h1{font-size:clamp(2.5rem,5.4vw,4.25rem);line-height:1}
 .ej{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px 32px;margin-top:40px}
 .ej a{display:block;color:var(--tinta);text-decoration:none}
 .ej a.grande{grid-row:span 2}
+.ej.par{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ej img{width:100%;border-radius:8px;border:1px solid var(--linea)}
 .ej h3{font-size:1.2rem;margin:14px 0 4px;text-decoration:underline;text-decoration-color:var(--estero);text-underline-offset:5px;text-decoration-thickness:2px}
 .ej .grande h3{font-size:1.6rem}
@@ -218,7 +219,7 @@ footer a{color:var(--sobre)}
   .js .menu a{padding:13px 0;font-size:1.1rem}
 }
 @media(max-width:600px){
-  .ej,.gana,.frentes>li,.form{grid-template-columns:minmax(0,1fr)}
+  .ej,.ej.par,.gana,.frentes>li,.form{grid-template-columns:minmax(0,1fr)}
   .hoja .fuera{display:none}
   .panel{padding:18px}
   .lin li{grid-template-columns:54px 1fr 84px;gap:9px}
@@ -298,7 +299,7 @@ footer a{color:var(--sobre)}
 <section id="ejemplos" class="pad">
   <div class="w">
     <h2>Ábrelos y pruébalos</h2>
-    <p class="sub">Estos dashboards están publicados y funcionan. Filtra por año, revisa los indicadores y mira la tabla detrás de cada gráfico.</p>
+    <p class="sub">Estos dashboards están publicados y funcionan. Usa los filtros, revisa los indicadores y mira la tabla detrás de cada gráfico.</p>
     <div class="ej">
       <a class="grande" href="https://danielsierrabi.github.io/portafolio-datos/dashboards/mantenimiento.html" target="_blank" rel="noopener">
         <img src="img/mantenimiento.webp" width="1200" height="750" alt="Dashboard de operatividad y mantenimiento con disponibilidad de equipos, horas y costos" loading="lazy">
@@ -314,6 +315,18 @@ footer a{color:var(--sobre)}
         <img src="img/ventas.webp" width="1200" height="750" alt="Dashboard comercial con ventas contra meta por mes" loading="lazy">
         <h3>Ventas contra meta</h3>
         <p>Cómo va cada tienda, canal y categoría.</p>
+      </a>
+    </div>
+    <div class="ej par">
+      <a href="https://danielsierrabi.github.io/portafolio-datos/dashboards/pronostico.html" target="_blank" rel="noopener">
+        <img src="img/pronostico.webp" width="1200" height="750" alt="Dashboard de pronóstico de demanda con el rango esperado para 13 semanas" loading="lazy">
+        <h3>Pronóstico de demanda</h3>
+        <p>Cuánto vas a vender en las próximas 13 semanas, con mínimo y máximo para comprar lo justo.</p>
+      </a>
+      <a href="https://danielsierrabi.github.io/portafolio-datos/dashboards/riesgo.html" target="_blank" rel="noopener">
+        <img src="img/riesgo.webp" width="1200" height="750" alt="Dashboard de riesgo de crédito con morosidad y saldo de cartera" loading="lazy">
+        <h3>Riesgo de crédito y fraude</h3>
+        <p>Para bancos, cooperativas y negocios que venden a crédito: quién se atrasa, a quién aprobar y qué transacción revisar.</p>
       </a>
     </div>
     <ul class="otros">

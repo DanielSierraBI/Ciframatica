@@ -22,7 +22,7 @@ Netlify conectado a este repositorio, rama `main`, sin comando de compilación. 
 ## Secciones de la página
 
 1. Portada: el mismo reporte hecho a mano y con Ciframática
-2. Ejemplos: los 7 dashboards publicados, con datos sintéticos
+2. Ejemplos: los 9 dashboards publicados, con datos sintéticos
 3. Servicios: ordenar los datos, automatizar el trabajo, decidir a tiempo
 4. Calculadora: personas × horas × costo, supone automatizar el 70% durante 52 semanas
 5. Autodiagnóstico: 6 preguntas, resultado y envío por WhatsApp
