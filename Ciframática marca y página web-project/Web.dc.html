@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ciframática: página web</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E3B36}a:hover{color:#2F8F83}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.08}
+input[type=range]{width:100%;accent-color:#F2B33D}
+</style>
+</helmet>
+<div style="background:#EEF1EC;color:#18211F;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;">
+  <header style="background:#0E3B36;color:#EEF1EC;">
+    <nav aria-label="Principal" style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;">
+      <a href="#" style="margin-right:auto;display:flex;align-items:flex-end;gap:10px;color:#EEF1EC;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;">
+        <span aria-hidden="true" style="display:flex;align-items:flex-end;gap:3px;height:22px;"><i style="width:5px;height:9px;background:#2F8F83;"></i><i style="width:5px;height:15px;background:#2F8F83;"></i><i style="width:5px;height:22px;background:#F2B33D;"></i><i style="width:5px;height:12px;background:#2F8F83;"></i></span>Ciframática</a>
+      <a href="#servicios" style="color:#C9D8D2;text-decoration:none;">Servicios</a>
+      <a href="#calculadora" style="color:#C9D8D2;text-decoration:none;">Calculadora</a>
+      <a href="#metodologia" style="color:#C9D8D2;text-decoration:none;">Metodología</a>
+      <a href="#diagnostico" style="color:#C9D8D2;text-decoration:none;">Autodiagnóstico</a>
+      <a href="#contacto" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px;">Conversemos</a>
+    </nav>
+    <div style="max-width:1200px;margin:0 auto;padding:48px 32px 88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center;">
+      <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:24px;">
+        <h1 style="font-weight:800;font-size:clamp(40px,5vw,62px);letter-spacing:-1px;">Tus reportes, listos antes de que llegues a la oficina.</h1>
+        <p style="margin:0;font-size:20px;color:#C9D8D2;max-width:540px;">Limpiamos tus datos, automatizamos el armado de reportes y te entregamos KPIs en Power BI que se actualizan solos. Tener el control de tu negocio nunca fue tan simple.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="#diagnostico" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:15px 24px;border-radius:8px;">Hacer el autodiagnóstico gratis</a>
+          <a href="#calculadora" style="color:#EEF1EC;font-weight:600;">Calcular mi ahorro</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:20px;border-top:1px solid #2A5A54;font-size:15px;color:#C9D8D2;">
+          <span><b style="color:#EEF1EC;">Datos limpios</b> en una sola fuente</span>
+          <span><b style="color:#EEF1EC;">Reportes</b> que se arman solos</span>
+          <span><b style="color:#EEF1EC;">Alertas</b> cuando algo sale de meta</span>
+        </div>
+      </div>
+      <div style="flex:1 1 460px;background:#FFFFFF;color:#18211F;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <b style="font-size:15px;">Centro de control</b>
+          <div role="group" aria-label="Comparar reporte" style="display:flex;background:#EEF1EC;border-radius:8px;padding:4px;">
+            <button type="button" onClick="{{showAuto}}" style="border:0;border-radius:6px;padding:8px 12px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer;background:{{autoBg}};color:{{autoFg}};">Con Ciframática</button>
+            <button type="button" onClick="{{showManual}}" style="border:0;border-radius:6px;padding:8px 12px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer;background:{{manualBg}};color:{{manualFg}};">Antes: a mano</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+          <sc-for list="{{kpis}}" as="k" hint-placeholder-count="3">
+            <div style="background:#EEF1EC;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0;">
+              <span style="font-size:12px;color:#4A5753;">{{k.label}}</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;line-height:1.1;">{{k.val}}</span>
+              <span style="font-size:12px;font-weight:600;color:{{k.tagC}};">{{k.tag}}</span>
+              <span style="font-size:12px;color:#4A5753;line-height:1.35;">{{k.sub}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#EEF1EC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;"><b>{{chartTitle}}</b><span style="font-weight:600;color:{{statusC}};">{{status}}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:110px;">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+              <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:110px;">
+                <i style="display:block;width:100%;height:{{b.h}};background:{{b.c}};border-radius:4px 4px 0 0;"></i>
+                <span style="font-size:11px;color:#4A5753;">{{b.m}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="border-radius:10px;padding:12px 14px;background:{{insBg}};border:1px solid {{insBd}};display:flex;flex-direction:column;gap:2px;">
+          <b style="font-size:14px;color:{{insC}};">{{insTitle}}</b>
+          <span style="font-size:13px;color:#2B3633;">{{insDesc}}</span>
+        </div>
+        <span style="font-size:12px;color:#4A5753;">Ejemplo ilustrativo con datos ficticios.</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="servicios" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;">
+    <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px;">
+      <h2 style="font-size:40px;font-weight:800;">De datos desordenados a claridad para decidir</h2>
+      <p style="margin:0;color:#4A5753;">Cubrimos todo el ciclo del dato: desde la limpieza en la fuente hasta la automatización y los tableros ejecutivos.</p>
+    </div>
+    <div style="flex:2 1 560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;">
+      <div style="border-top:2px solid #0E3B36;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Limpieza y orden de datos</h3><p style="margin:0;color:#4A5753;">Quitamos duplicados y formatos inconsistentes para tener una única fuente confiable.</p></div>
+      <div style="border-top:2px solid #0E3B36;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Automatización de reportes</h3><p style="margin:0;color:#4A5753;">Se acabó el copiar y pegar: el reporte se arma y se envía solo.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Dashboards y KPIs en Power BI</h3><p style="margin:0;color:#4A5753;">Los indicadores que importan en producción, ventas y finanzas, actualizados cada día.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Pipelines de datos</h3><p style="margin:0;color:#4A5753;">Unimos Excel, ERP y bases SQL con cargas programadas.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Mejora de procesos</h3><p style="margin:0;color:#4A5753;">Mapeamos el proceso, ubicamos cuellos de botella y priorizamos qué automatizar.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Análisis y modelos predictivos</h3><p style="margin:0;color:#4A5753;">Causa raíz, escenarios y pronósticos con tus propios datos.</p></div>
+    </div>
+  </section>
+
+  <section id="calculadora" style="background:#0E3B36;color:#EEF1EC;">
+    <div style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:40px;">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:720px;">
+        <h2 style="font-size:40px;font-weight:800;">¿Cuánto tiempo recupera tu empresa?</h2>
+        <p style="margin:0;color:#C9D8D2;">Mueve los controles según la realidad de tu equipo y mira el impacto de automatizar tus reportes.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:48px;">
+        <div style="flex:1 1 400px;display:flex;flex-direction:column;gap:28px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;"><label for="h" style="font-weight:600;">Horas por semana armando reportes</label><b style="color:#F2B33D;">{{hours}} h</b></div>
+            <input id="h" type="range" min="2" max="60" value="{{hours}}" onChange="{{setHours}}">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;"><label for="s" style="font-weight:600;">Fuentes de datos dispersas</label><b style="color:#F2B33D;">{{sources}}</b></div>
+            <input id="s" type="range" min="1" max="15" value="{{sources}}" onChange="{{setSources}}">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;"><label for="c" style="font-weight:600;">Costo por hora de quien arma el reporte</label><b style="color:#F2B33D;">${{cost}}</b></div>
+            <input id="c" type="range" min="3" max="40" value="{{cost}}" onChange="{{setCost}}">
+          </div>
+        </div>
+        <div style="flex:1 1 400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;">
+          <div style="background:#16483F;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:14px;color:#C9D8D2;">Horas liberadas al año</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;">{{yearly}}</span><span style="font-size:14px;color:#C9D8D2;">Unas {{days}} jornadas de trabajo</span></div>
+          <div style="background:#16483F;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:14px;color:#C9D8D2;">Valor de ese tiempo al año</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;color:#F2B33D;">{{money}}</span><span style="font-size:14px;color:#C9D8D2;">Tiempo para analizar, no para copiar</span></div>
+          <div style="grid-column:1 / -1;background:#16483F;border-radius:12px;padding:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+            <span style="font-weight:600;max-width:420px;">{{simMsg}}</span>
+            <a href="#contacto" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">Automatizar mi caso</a>
+          </div>
+          <span style="grid-column:1 / -1;font-size:13px;color:#C9D8D2;">Estimación orientativa: supone automatizar el 70% del armado durante 52 semanas. Se confirma en el diagnóstico.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodologia" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:40px;">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:760px;">
+      <h2 style="font-size:40px;font-weight:800;">De datos crudos a control total en 3 fases</h2>
+      <p style="margin:0;color:#4A5753;">Empezamos con una conversación gratuita y un Diagnóstico 360 con el mapa de tus procesos. De ahí sale tu plan, sin proyectos eternos ni tecnicismos.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      <div style="background:#FFFFFF;border:1px solid #D6DED9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#2F8F83;line-height:1;">1</span><span style="font-size:13px;font-weight:600;color:#0E3B36;background:#E3F0EC;padding:4px 10px;border-radius:999px;">Orden en la fuente</span></div>
+        <h3 style="font-size:22px;">Diagnóstico y limpieza</h3>
+        <p style="margin:0;color:#4A5753;">Auditamos tus fuentes, detectamos cuellos de botella y dejamos tus datos listos para confiar en ellos.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #D6DED9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#2F8F83;line-height:1;">2</span><span style="font-size:13px;font-weight:600;color:#0E3B36;background:#E3F0EC;padding:4px 10px;border-radius:999px;">Cero copiar y pegar</span></div>
+        <h3 style="font-size:22px;">Automatización y flujos</h3>
+        <p style="margin:0;color:#4A5753;">Conectamos tus herramientas y automatizamos la carga y el armado de reportes, con alertas por correo o WhatsApp.</p>
+      </div>
+      <div style="background:#0E3B36;color:#EEF1EC;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#F2B33D;line-height:1;">3</span><span style="font-size:13px;font-weight:600;color:#18211F;background:#F2B33D;padding:4px 10px;border-radius:999px;">Decisiones claras</span></div>
+        <h3 style="font-size:22px;">KPIs y dashboard ejecutivo</h3>
+        <p style="margin:0;color:#C9D8D2;">Tus indicadores críticos en Power BI, al día, para que decidas con seguridad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnostico" style="background:#FFFFFF;border-block:1px solid #D6DED9;">
+    <div style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;">
+      <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px;">
+        <h2 style="font-size:40px;font-weight:800;">¿En qué nivel están los datos de tu empresa?</h2>
+        <p style="margin:0;color:#4A5753;">Responde 6 preguntas y recibe tu nivel de madurez de datos, las horas que podrías recuperar y un primer paso concreto. Gratis y en 2 minutos.</p>
+        <p style="margin:0;font-size:14px;color:#4A5753;">Tus respuestas no se guardan ni se envían, salvo que tú decidas mandarlas por WhatsApp.</p>
+      </div>
+      <div style="flex:1 1 460px;background:#EEF1EC;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;">
+        <sc-if value="{{quizOpen}}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#4A5753;"><span>Pregunta {{qNum}} de 6</span><span>{{qPct}}</span></div>
+            <div style="height:6px;background:#D6DED9;border-radius:3px;"><i style="display:block;height:6px;width:{{qPct}};background:#2F8F83;border-radius:3px;"></i></div>
+            <b style="font-size:20px;line-height:1.35;">{{qText}}</b>
+            <sc-for list="{{qOpts}}" as="o" hint-placeholder-count="4">
+              <button type="button" onClick="{{o.pick}}" style="text-align:left;background:#FFFFFF;border:{{o.border}};border-radius:8px;padding:13px 14px;font:inherit;font-weight:{{o.weight}};color:#18211F;cursor:pointer;">{{o.label}}</button>
+            </sc-for>
+            <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{back}}" style="align-self:flex-start;background:transparent;border:0;padding:8px 0;color:#0E3B36;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;text-decoration:underline;">Volver a la pregunta anterior</button>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{quizDone}}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <span style="font-size:14px;color:#4A5753;">Tu punto de partida</span>
+            <h3 style="font-size:28px;color:#0E3B36;">{{level}}</h3>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">
+              <sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;gap:4px;"><i style="display:block;height:8px;border-radius:4px;background:{{l.c}};"></i><span style="font-size:11px;color:#4A5753;line-height:1.3;">{{l.n}}</span></div>
+              </sc-for>
+            </div>
+            <div style="background:#FFFFFF;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+              <span><b>Primer paso:</b> {{step}}</span>
+              <span><b>Tiempo que podrías recuperar:</b> {{hrs}} horas por semana.</span>
+              <span><b>Sobre lo que más te duele:</b> {{pain}}</span>
+            </div>
+            <span style="font-size:13px;color:#4A5753;">Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</span>
+            <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;">
+              <a href="{{waLink}}" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:8px;">{{cta}}</a>
+              <button type="button" onClick="{{restart}}" style="background:transparent;border:0;padding:8px 0;color:#0E3B36;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;text-decoration:underline;">Repetir el autodiagnóstico</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:14px;">
+      <h2 style="font-size:36px;font-weight:800;">Para líderes que necesitan respuestas, no más hojas de cálculo.</h2>
+      <p style="margin:0;color:#4A5753;">Ciframática combina rigor técnico en datos con visión práctica de negocio.</p>
+    </div>
+    <div style="flex:1.4 1 480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;">
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"></path></svg><div><b>Control centralizado</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Todas las áreas hablando el mismo idioma de métricas.</p></div></div>
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"></path></svg><div><b>A tu medida</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Trabajamos con tus herramientas actuales, sin obligarte a cambiar de software.</p></div></div>
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"></path></svg><div><b>Horas de vuelta</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Tu equipo deja las tareas repetitivas y se enfoca en mejorar.</p></div></div>
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"></path></svg><div><b>Crece contigo</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Flujos y modelos preparados para más datos y más áreas.</p></div></div>
+    </div>
+  </section>
+
+  <section style="background:#0E3B36;color:#EEF1EC;">
+    <div style="max-width:1200px;margin:0 auto;padding:72px 32px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;">
+      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-size:34px;font-weight:800;">Detrás de Ciframática</h2>
+        <p style="margin:0;color:#C9D8D2;">Daniel Sierra, analista de datos en Guayaquil y Licenciado en Gestión de la Información Gerencial. Trabaja con SQL Server, Power BI y Python para convertir datos operativos en decisiones.</p>
+      </div>
+      <p style="flex:1 1 300px;margin:0;font-size:15px;color:#C9D8D2;">[Aquí irán tus casos de estudio cuando los tengas]</p>
+    </div>
+  </section>
+
+  <section id="contacto" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;">
+    <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px;">
+      <h2 style="font-size:40px;font-weight:800;">Cuéntanos qué quieres resolver</h2>
+      <p style="margin:0;color:#4A5753;">Analizamos tu caso y te proponemos una ruta clara. Respondemos en menos de 24 horas hábiles.</p>
+      <a href="https://wa.me/593961765439" style="font-weight:600;">WhatsApp: +593 96 176 5439</a>
+      <a href="mailto:disierra23@gmail.com" style="font-weight:600;">disierra23@gmail.com</a>
+    </div>
+    <div style="flex:1 1 460px;background:#FFFFFF;border:1px solid #D6DED9;border-radius:14px;padding:28px;">
+      <sc-if value="{{formOpen}}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{send}}" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;">
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="n" style="font-weight:600;font-size:15px;">Nombre</label><input id="n" required="" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="e" style="font-weight:600;font-size:15px;">Empresa</label><input id="e" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="mail" style="font-weight:600;font-size:15px;">Correo</label><input id="mail" type="email" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="p" style="font-weight:600;font-size:15px;">Prioridad</label><select id="p" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;background:#FFFFFF;"><option>Todo: datos, flujos y KPIs</option><option>Limpieza de datos</option><option>Automatizar reportes</option><option>Dashboards y KPIs</option></select></div>
+          <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;"><label for="m" style="font-weight:600;font-size:15px;">¿Qué quieres resolver?</label><textarea id="m" rows="3" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></textarea></div>
+          <button type="submit" style="grid-column:1 / -1;background:#F2B33D;color:#18211F;border:0;border-radius:8px;padding:15px 24px;font:600 17px 'IBM Plex Sans',sans-serif;cursor:pointer;">Enviar y continuar en WhatsApp</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:24px 0;">
+          <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg>
+          <h3 style="font-size:26px;">Solicitud enviada</h3>
+          <p style="margin:0;color:#4A5753;">Gracias. Revisaremos tu caso y te escribiremos por WhatsApp para coordinar la conversación inicial.</p>
+          <button type="button" onClick="{{reset}}" style="background:transparent;border:1px solid #0E3B36;color:#0E3B36;border-radius:8px;padding:10px 16px;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;">Enviar otra consulta</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="background:#18211F;color:#C9D8D2;">
+    <div style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:15px;">
+      <span style="margin-right:auto;">Ciframática, Guayaquil, Ecuador. Dashboards, reportes y procesos que trabajan solos.</span>
+      <a href="https://linkedin.com/in/disierra23" style="color:#C9D8D2;">LinkedIn</a>
+      <a href="https://wa.me/593961765439" style="color:#C9D8D2;">WhatsApp</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = { view: 'auto', hours: 15, sources: 5, cost: 6, sent: false, step: 0, answers: [] }; }
+  renderVals() {
+    const s = this.state, auto = s.view === 'auto';
+    const G = '#1E6E57', R = '#B3263B';
+    const kpis = auto ? [
+      { label: 'Calidad de datos', val: '99%', tag: 'Validados', tagC: G, sub: 'Sin duplicados' },
+      { label: 'Armado del reporte', val: '0 min', tag: 'Automático', tagC: G, sub: 'Listo a las 07:00' },
+      { label: 'Indicadores', val: 'Diarios', tag: 'Al día', tagC: G, sub: 'Una sola versión' }
+    ] : [
+      { label: 'Calidad de datos', val: '64%', tag: 'Dispersos', tagC: R, sub: 'Archivos duplicados' },
+      { label: 'Armado del reporte', val: '3 h/día', tag: 'Manual', tagC: R, sub: 'Copiar y pegar en Excel' },
+      { label: 'Indicadores', val: 'Semanal', tag: 'Atrasados', tagC: R, sub: 'Cada área con su cifra' }
+    ];
+    const months = ['Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Hoy'];
+    const hs = auto ? [55, 64, 72, 81, 90, 98] : [42, 35, 48, 31, 39, 28];
+    const bars = hs.map((h, i) => ({ m: months[i], h: h + '%', c: auto ? (i === 5 ? '#F2B33D' : '#2F8F83') : (i === 5 ? R : '#A9B6B1') }));
+    const yearly = Math.round(s.hours * 0.7 * 52);
+    const msg = s.sources >= 8 ? 'Unificar ' + s.sources + ' fuentes en un solo tablero cambia cómo decide tu equipo.'
+      : s.hours >= 25 ? 'Con tantas horas manuales, automatizar se paga rápido.'
+      : 'De esperar el reporte a ver tus KPIs cada mañana.';
+
+    const Q = [
+      ['¿A qué se dedica tu empresa?', ['Producción o industria', 'Comercio o distribución', 'Servicios', 'Otro']],
+      ['¿Dónde están hoy tus datos?', ['Papel y mensajes', 'Varios archivos de Excel', 'Un sistema, pero se exporta a Excel', 'Sistema conectado a dashboards']],
+      ['¿Cada cuánto se arma el reporte principal?', ['Todos los días', 'Cada semana', 'Cada mes']],
+      ['¿Cuántas horas por semana dedica tu equipo a armar reportes?', ['Menos de 5', '5 a 10', '11 a 20', 'Más de 20']],
+      ['¿Qué te duele más de tus reportes?', ['Se demoran demasiado', 'Tienen errores', 'Las cifras no coinciden entre áreas', 'No sirven para decidir']],
+      ['¿Cuándo quieres resolverlo?', ['Este mes', 'En los próximos 3 meses', 'Solo estoy explorando']]
+    ];
+    const qi = Math.min(s.step, 5), ans = s.answers, done = s.step >= 6;
+    const qOpts = Q[qi][1].map((label, j) => ({
+      label, border: ans[qi] === j ? '2px solid #0E3B36' : '1px solid #C5CFCA', weight: ans[qi] === j ? 600 : 400,
+      pick: () => { const a = ans.slice(); a[qi] = j; this.setState({ answers: a, step: qi + 1 }); }
+    }));
+    const lvNames = ['Registro manual', 'Excel disperso', 'Datos en sistema, reporte manual', 'Reportes conectados'];
+    const lv = done ? ans[1] : 0;
+    const steps = ['Define 3 indicadores clave y registra sus datos en un formato único.', 'Unifica columnas y nombres de tus archivos antes de automatizar la consolidación.', 'Conecta Power BI directo a tu sistema y elimina la exportación manual.', 'Revisa qué indicadores se usan de verdad para decidir y automatiza alertas.'];
+    const pains = ['Automatizar la carga y el armado suele recortar más el tiempo de entrega.', 'Validar los datos en la fuente evita corregir el mismo error cada semana.', 'Una sola fuente de datos y definiciones comunes alinean las cifras de todas las áreas.', 'Definir pocos KPIs ligados a decisiones concretas vuelve útil el reporte.'];
+    const ctas = ['Agendar mi conversación inicial', 'Enviar mi resultado por WhatsApp', 'Recibir ejemplos por WhatsApp'];
+    const summary = done ? 'Hola, hice el autodiagnóstico de Ciframática:\n' + Q.map((q, i) => '- ' + q[0] + ' ' + q[1][ans[i]]).join('\n') + '\nNivel: ' + lvNames[lv] : '';
+    const set = (k) => (e) => this.setState({ [k]: +e.target.value });
+    return {
+      kpis, bars,
+      showAuto: () => this.setState({ view: 'auto' }), showManual: () => this.setState({ view: 'manual' }),
+      autoBg: auto ? '#0E3B36' : 'transparent', autoFg: auto ? '#EEF1EC' : '#18211F',
+      manualBg: auto ? 'transparent' : R, manualFg: auto ? '#18211F' : '#FFFFFF',
+      chartTitle: auto ? 'Cumplimiento de producción' : 'Visibilidad por área',
+      status: auto ? 'Sincronizado hoy 07:00' : 'Desactualizado', statusC: auto ? G : R,
+      insBg: auto ? '#E3F0EC' : '#F7E3E6', insBd: auto ? '#2F8F83' : R, insC: auto ? '#0E3B36' : R,
+      insTitle: auto ? 'Alerta enviada a las 07:00' : 'El reporte de ayer aún no está listo',
+      insDesc: auto ? 'La Línea 3 está bajo meta. El jefe de planta ya fue notificado.' : 'Producción y bodega reportan cifras distintas. Nadie sabe cuál es la correcta.',
+      hours: s.hours, sources: s.sources, cost: s.cost,
+      setHours: set('hours'), setSources: set('sources'), setCost: set('cost'),
+      yearly: yearly.toLocaleString('es-EC') + ' h', days: Math.round(yearly / 8),
+      money: '$' + (yearly * s.cost).toLocaleString('es-EC'), simMsg: msg,
+      quizOpen: !done, quizDone: done, qNum: qi + 1, qPct: Math.round((qi / 6) * 100) + '%', qText: Q[qi][0], qOpts,
+      canBack: qi > 0, back: () => this.setState({ step: qi - 1 }),
+      level: lvNames[lv], levels: lvNames.map((n, i) => ({ n, c: i <= lv ? '#2F8F83' : '#D6DED9' })),
+      step: done ? steps[lv] : '', hrs: done ? ['menos de 3', '3 a 7', '7 a 14', '14 o más'][ans[3]] : '', pain: done ? pains[ans[4]] : '',
+      cta: done ? ctas[ans[5]] : '', waLink: 'https://wa.me/593961765439?text=' + encodeURIComponent(summary),
+      restart: () => this.setState({ step: 0, answers: [] }),
+      sent: s.sent, formOpen: !s.sent,
+      send: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
